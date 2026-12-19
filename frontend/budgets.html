@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budgets | Expense Tracker</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="app-body">
+    <nav class="navbar navbar-expand-lg navbar-dark app-navbar">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="dashboard.html">ExpenseTracker</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+            <a class="nav-link" href="transactions.html">Transactions</a>
+            <a class="nav-link" href="categories.html">Categories</a>
+            <a class="nav-link active" href="budgets.html">Budgets</a>
+            <a class="nav-link" href="savings.html">Savings</a>
+            <a class="nav-link" href="report.html">Reports</a>
+            <button
+              class="btn btn-sm btn-outline-light ms-lg-3 mt-2 mt-lg-0"
+              id="logoutBtn"
+              type="button"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="container py-4 py-lg-5">
+      <div
+        class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"
+      >
+        <div>
+          <h1 class="page-title mb-1  mt-3">Budgets</h1>
+        </div>
+        <button
+          class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#budgetModal"
+        >
+          Add Budget
+        </button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="summary-card">
+            <span class="summary-label">Total Planned</span>
+            <h3 id="totalPlanned">₹0.00</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="summary-card">
+            <span class="summary-label">Total Spent</span>
+            <h3 id="totalSpent">₹0.00</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="summary-card">
+            <span class="summary-label">Remaining</span>
+            <h3 id="totalRemaining">₹0</h3>
+          </div>
+        </div>
+      </div>
+      <section class="panel-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">Monthly Budgets</h5>
+          <input
+            type="month"
+            id="budgetMonthFilter"
+            class="form-control form-control-sm w-auto"
+          />
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Period</th>
+                <th>Planned</th>
+                <th>Spent</th>
+                <th>Remaining</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTable">
+              <tr>
+                <td colspan="6" class="text-center text-secondary py-4">
+                  Budgets will appear here.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <div class="modal fade" id="budgetModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <form id="budgetForm">
+              <div class="modal-header">
+                <h5 class="modal-title" id="budgetModalTitle">Add Budget</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <input type="hidden" id="budgetId" />
+                <div class="mb-3">
+                  <label for="budgetCategory" class="form-label"
+                    >Expense Category</label
+                  ><select id="budgetCategory" class="form-select" required>
+                    <option value="">Select Category</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="budgetAmount" class="form-label"
+                    >Monthly Limit (₹)</label
+                  ><input
+                    id="budgetAmount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    class="form-control"
+                    required
+                  />
+                </div>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <label for="budgetMonth" class="form-label">Month</label
+                    ><select id="budgetMonth" class="form-select" required>
+                      <option value="">Select</option>
+                      <option value="1">January</option>
+                      <option value="2">February</option>
+                      <option value="3">March</option>
+                      <option value="4">April</option>
+                      <option value="5">May</option>
+                      <option value="6">June</option>
+                      <option value="7">July</option>
+                      <option value="8">August</option>
+                      <option value="9">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label for="budgetYear" class="form-label">Year</label
+                    ><input
+                      id="budgetYear"
+                      type="number"
+                      min="2000"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-light"
+                  data-bs-dismiss="modal"
+                >
+                  Cancel</button
+                ><button class="btn btn-primary" type="submit">
+                  Save Budget
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/budgets.js"></script>
+  </body>
+</html>

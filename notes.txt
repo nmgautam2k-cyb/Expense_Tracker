@@ -1,0 +1,128 @@
+PROJECT_STRUCTURE
+
+ExpenseTracker/
+│
+├── backend/
+│   │
+│   ├── config/
+│   │   └── database.js
+│   │
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Category.js
+│   │   ├── Transaction.js
+│   │   ├── Budget.js
+│   │   ├── SavingsGoal.js
+│   │   └── associations.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── transactionController.js
+│   │   ├── categoryController.js
+│   │   ├── budgetController.js
+│   │   ├── dashboardController.js
+│   │   └── savingsController.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── transactionRoutes.js
+│   │   ├── categoryRoutes.js
+│   │   ├── budgetRoutes.js
+│   │   ├── dashboardRoutes.js
+│   │   └── savingsRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   └── errorMiddleware.js
+│   │
+│   ├── server.js
+│   ├── .env
+│   ├── .gitignore
+│   └── package.json
+│
+└── frontend/
+    │
+    ├── css/
+    │   └── style.css
+    │
+    ├── js/
+    │   ├── api.js
+    │   ├── auth.js
+    │   ├── dashboard.js
+    │   ├── transactions.js
+    │   ├── categories.js
+    │   ├── budgets.js
+    │   ├── reports.js
+    │   └── savings.js
+    │
+    ├── login.html
+    ├── register.html
+    ├── dashboard.html
+    ├── transactions.html
+    ├── categories.html
+    ├── budgets.html
+    ├── reports.html
+    └── savings.html
+
+
+    authContoller
+
+1. Register
+- Receive name, email, and password from frontend.
+- Validate the input.
+- Check whether the email already exists.
+- Hash the password using bcryptjs.
+- Store user details in the Users table.
+
+2. Login
+- Receive email and password.
+- Find the user using their email.
+- Compare the entered password with the hashed password.
+- Generate a JWT token.
+- Send the token to the frontend.
+
+
+Development order
+1. Backend setup
+   
+   package.json → .env → config/database.js
+2. Database models
+   
+   User → Category → Transaction → Budget → SavingsGoal → Associations
+3. Middleware
+   
+   Authentication → Error handling
+4. Controllers
+   
+   Authentication → Transactions → Categories → Budgets → Dashboard → Savings
+5. Routes and server
+   
+   Connect routes, middleware and database.
+6. Frontend
+   
+   Build each HTML page and connect it to the backend using JavaScript.
+7. Testing and debugging
+   
+   Test complete flows, fix errors and understand the entire application.
+
+
+   //Association
+   (User and Categoires) One to Many
+
+   CUSTOM CATEGORY
+   One user can create multiple categories
+   gautam(id- 1) creates(Food, Shipping, Entertainment)
+   Arun (id-2) creates (Travel, Medicine)
+
+   DEFAULT CATEGORY 
+   Food(expense) and  salary(income)
+
+   (User and Transaction) One to Many
+   one user can create multiple transactions
+
+   //Middleware is a function that executes between receiving client request and sending client response
+   //Middleware checks or processes before reaches controller
+   //arriving at enterance security checks ID Card(ID card- token)
+
+
+   //Frontend js files, models, Controllers
